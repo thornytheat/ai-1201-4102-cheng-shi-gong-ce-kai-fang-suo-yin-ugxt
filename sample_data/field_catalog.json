@@ -1,0 +1,580 @@
+{
+  "demo_roles": [
+    "public"
+  ],
+  "expected": {
+    "degraded": "no-open-site",
+    "normal": "directory-live",
+    "recovered": "directory-live"
+  },
+  "incident": {
+    "base": 1,
+    "operation_id": "feed-incident",
+    "remove": [
+      "promenade-lift"
+    ],
+    "upsert": [
+      {
+        "access_kind": "civic_facilities-office",
+        "access_lane_cm": 120.0,
+        "approach_m": 250.0,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 3,
+        "default_walk_m": 255,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "central-series",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": "uncertain",
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 果园街服务站",
+        "id": "orchard-side",
+        "location": [
+          195,
+          65
+        ],
+        "navigation_uri": "/walking/orchard-side",
+        "notice_authority": "CIV-ORCHARD-SIDE",
+        "plan_visit_batch": "readings-1",
+        "plan_visit_updated_at": 1796099930,
+        "publication_state": "open",
+        "queue_wait_minutes": 5.0,
+        "service_capacity": 12.0,
+        "source_assurance": 0.85,
+        "step_free": true,
+        "supervisor_zone": "field-log",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-satellite",
+        "access_lane_cm": 126.5,
+        "approach_m": 312.5,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 4,
+        "default_walk_m": 365,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "lane-plaza",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": "uncertain",
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 灯塔广场东侧",
+        "id": "lane-plaza",
+        "location": [
+          265,
+          95
+        ],
+        "navigation_uri": "/walking/lane-plaza",
+        "notice_authority": "CIV-LANE-PLAZA",
+        "plan_visit_batch": "readings-1",
+        "plan_visit_updated_at": 1796099890,
+        "publication_state": "open",
+        "queue_wait_minutes": 7.75,
+        "service_capacity": 15.4,
+        "source_assurance": 0.75,
+        "step_free": false,
+        "supervisor_zone": "publisher-register",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-office",
+        "access_lane_cm": 133.0,
+        "approach_m": 375.0,
+        "area": "hills",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 5,
+        "default_walk_m": 475,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "hill-climb",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": "uncertain",
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 山路转角",
+        "id": "hill-climb",
+        "location": [
+          335,
+          125
+        ],
+        "navigation_uri": "/walking/hill-climb",
+        "notice_authority": "CIV-HILL-CLIMB",
+        "plan_visit_batch": "readings-2",
+        "plan_visit_updated_at": 1796099850,
+        "publication_state": "open",
+        "queue_wait_minutes": 10.5,
+        "service_capacity": 18.8,
+        "source_assurance": 0.6499999999999999,
+        "step_free": true,
+        "supervisor_zone": "field-log",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-satellite",
+        "access_lane_cm": 139.5,
+        "approach_m": 437.5,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 6,
+        "default_walk_m": 585,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "stalled-wc",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": "uncertain",
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 设备维护间",
+        "id": "stalled-wc",
+        "location": [
+          405,
+          155
+        ],
+        "navigation_uri": "/walking/stalled-wc",
+        "notice_authority": "CIV-STALLED-WC",
+        "plan_visit_batch": "readings-2",
+        "plan_visit_updated_at": 1796099810,
+        "publication_state": "open",
+        "queue_wait_minutes": 13.25,
+        "service_capacity": 22.2,
+        "source_assurance": 0.5499999999999999,
+        "step_free": true,
+        "supervisor_zone": "publisher-register",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "base": 0,
+    "operation_id": "initial-catalog",
+    "settings": {
+      "borough_coverage": [
+        "harbor",
+        "hills"
+      ],
+      "borough_default": "harbor",
+      "min_bulletin": 2,
+      "minimum_coverage": 0.5,
+      "plan_visit_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_visit_stations": [
+        "civic_facilities-office",
+        "civic_facilities-satellite"
+      ],
+      "public_access_need_aliases": {
+        "loo": "accessible restroom",
+        "toilet": "accessible restroom",
+        "washroom": "accessible restroom"
+      },
+      "publish_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Municipal Directory"
+        }
+      },
+      "recall_limit": 100,
+      "visit_duration": 300
+    },
+    "upsert": [
+      {
+        "access_kind": "civic_facilities-office",
+        "access_lane_cm": 120.0,
+        "approach_m": 250.0,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 2,
+        "default_walk_m": 145,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "central-series",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": 1796121600,
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 十号码头步道",
+        "id": "promenade-lift",
+        "location": [
+          125,
+          35
+        ],
+        "navigation_uri": "/walking/promenade-lift",
+        "notice_authority": "CIV-PROMENADE-LIFT",
+        "plan_visit_batch": "readings-1",
+        "plan_visit_updated_at": 1796099930,
+        "publication_state": "open",
+        "queue_wait_minutes": 5.0,
+        "service_capacity": 12.0,
+        "source_assurance": 0.95,
+        "step_free": true,
+        "supervisor_zone": "field-log",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-satellite",
+        "access_lane_cm": 126.5,
+        "approach_m": 312.5,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 3,
+        "default_walk_m": 255,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "central-series",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": 1796121600,
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 果园街服务站",
+        "id": "orchard-side",
+        "location": [
+          195,
+          65
+        ],
+        "navigation_uri": "/walking/orchard-side",
+        "notice_authority": "CIV-ORCHARD-SIDE",
+        "plan_visit_batch": "readings-1",
+        "plan_visit_updated_at": 1796099890,
+        "publication_state": "open",
+        "queue_wait_minutes": 7.75,
+        "service_capacity": 15.4,
+        "source_assurance": 0.85,
+        "step_free": true,
+        "supervisor_zone": "publisher-register",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-office",
+        "access_lane_cm": 133.0,
+        "approach_m": 375.0,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 4,
+        "default_walk_m": 365,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "lane-plaza",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": 1796121600,
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 灯塔广场东侧",
+        "id": "lane-plaza",
+        "location": [
+          265,
+          95
+        ],
+        "navigation_uri": "/walking/lane-plaza",
+        "notice_authority": "CIV-LANE-PLAZA",
+        "plan_visit_batch": "readings-2",
+        "plan_visit_updated_at": 1796099850,
+        "publication_state": "open",
+        "queue_wait_minutes": 10.5,
+        "service_capacity": 18.8,
+        "source_assurance": 0.75,
+        "step_free": false,
+        "supervisor_zone": "field-log",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-satellite",
+        "access_lane_cm": 139.5,
+        "approach_m": 437.5,
+        "area": "hills",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 5,
+        "default_walk_m": 475,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "hill-climb",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": 1796121600,
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 山路转角",
+        "id": "hill-climb",
+        "location": [
+          335,
+          125
+        ],
+        "navigation_uri": "/walking/hill-climb",
+        "notice_authority": "CIV-HILL-CLIMB",
+        "plan_visit_batch": "readings-2",
+        "plan_visit_updated_at": 1796099810,
+        "publication_state": "open",
+        "queue_wait_minutes": 13.25,
+        "service_capacity": 22.2,
+        "source_assurance": 0.6499999999999999,
+        "step_free": true,
+        "supervisor_zone": "publisher-register",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      },
+      {
+        "access_kind": "civic_facilities-office",
+        "access_lane_cm": 146.0,
+        "approach_m": 500.0,
+        "area": "harbor",
+        "blackouts": [
+          [
+            1796105100,
+            1796105400
+          ]
+        ],
+        "bulletin_sequence": 6,
+        "default_walk_m": 585,
+        "districts": [
+          "harbor-walk",
+          "station-east"
+        ],
+        "facility_notice_facets": [
+          "accessible restroom",
+          "accessible",
+          "walk-up"
+        ],
+        "facility_notice_group": "stalled-wc",
+        "facility_notice_live_from": 1796013600,
+        "facility_notice_live_until": 1796121600,
+        "facility_notice_publisher": "operations",
+        "facility_notice_terms": [
+          "accessible restroom",
+          "loo"
+        ],
+        "facility_title": "Accessible Restroom · 设备维护间",
+        "id": "stalled-wc",
+        "location": [
+          405,
+          155
+        ],
+        "navigation_uri": "/walking/stalled-wc",
+        "notice_authority": "CIV-STALLED-WC",
+        "plan_visit_batch": "readings-3",
+        "plan_visit_updated_at": 1796099770,
+        "publication_state": "open",
+        "queue_wait_minutes": 16.0,
+        "service_capacity": 25.6,
+        "source_assurance": 0.5499999999999999,
+        "step_free": true,
+        "supervisor_zone": "field-log",
+        "windows": [
+          [
+            1796096400,
+            1796107200
+          ],
+          [
+            1796107500,
+            1796110800
+          ]
+        ]
+      }
+    ]
+  },
+  "request": {
+    "at": 1796100000,
+    "limit": 6,
+    "options": {
+      "borough": "harbor",
+      "origin": [
+        90,
+        20
+      ]
+    },
+    "query": "loo borough:harbor"
+  }
+}
