@@ -29,9 +29,17 @@ curl -sf http://127.0.0.1:18201/api/facilities/find \
 
 `seed`、`request`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m civic_facilities --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.sqlite`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
 
+回执复查与“东门封闭/西门开放/绕行路/无障碍台阶”裁决链路可运行：
+
+```sh
+python3 scripts/demo_receipt_recheck.py
+PYTHONPATH=src python3 -m pytest tests/test_receipt_recheck.py -q
+```
+
 ## 使用说明
 
 - [接口、数据和发布约定](docs/SPEC.md)
 - [业务模块与边界操作](docs/DEPTH.md)
+- [回执复查与续行（M8）](docs/RECEIPT-RECHECK.md)
 - [实际演练步骤](docs/OPERATIONS.md)
 - [维护时的隐私与权限约定](docs/ACCESS.md)

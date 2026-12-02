@@ -7,9 +7,11 @@ from urllib.parse import urlparse
 from secrets import compare_digest
 
 from .contracts import FacilityNoticeReader, Rejected, decode, encode, identifier, words
-from .portal import SITE_LOOKUP, SITE_EXPOSURE_ENABLED
+from .portal import SITE_LOOKUP, RECHECK_LOOKUP, RECHECK_LOOKUP_ALIAS, SITE_EXPOSURE_ENABLED
 
 SITE_PUBLISH, SITE_REVERT, EXPOSURE_PATH = '/api/releases', '/api/rollbacks', '/api/exposures'
+
+READER_POST_ROUTES = (SITE_LOOKUP, RECHECK_LOOKUP, RECHECK_LOOKUP_ALIAS)
 
 
 class Credentials:
@@ -50,7 +52,7 @@ def routes():
     writer = [SITE_PUBLISH, SITE_REVERT]
     if SITE_EXPOSURE_ENABLED:
         writer += [EXPOSURE_PATH]
-    return {'GET': ['/healthz', '/routes'], 'POST': [SITE_LOOKUP, *writer]}
+    return {'GET': ['/healthz', '/routes'], 'POST': [*READER_POST_ROUTES, *writer]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -114,7 +116,11 @@ class Handler(BaseHTTPRequestHandler):
         self.site_response({'/healthz': lambda _: self.engine.health(), '/routes': lambda _: {'routes': routes()}})
 
     def do_POST(self):
-        actions = {SITE_LOOKUP: lambda reader: self.engine.search(self.site_request_body(), reader)}
+        actions = {
+            SITE_LOOKUP: lambda reader: self.engine.search(self.site_request_body(), reader),
+            RECHECK_LOOKUP: lambda reader: self.engine.recheck(self.site_request_body(), reader),
+            RECHECK_LOOKUP_ALIAS: lambda reader: self.engine.recheck(self.site_request_body(), reader),
+        }
         mutations = {SITE_PUBLISH: self.engine.site_registry.publish, SITE_REVERT: self.engine.site_registry.rollback}
         if SITE_EXPOSURE_ENABLED:
             mutations[EXPOSURE_PATH] = self.engine.site_registry.exposure

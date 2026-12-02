@@ -39,7 +39,7 @@ def application(parser):
     endpoints = {'health': lambda args: FacilityNoticeDesk(args.db).health(), 'routes': lambda args: routes()}
     for name, callback in endpoints.items():
         commands.add_parser(name).set_defaults(handle=callback)
-    for name in ('request', 'publish', 'rollback', 'exposure'):
+    for name in ('request', 'publish', 'rollback', 'exposure', 'recheck', 'receipt-recheck'):
         if name == 'exposure' and not SITE_EXPOSURE_ENABLED:
             continue
         command = commands.add_parser(name)
@@ -56,9 +56,11 @@ def document(args):
     text = sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8')
     instructions = decode(text)
     app = FacilityNoticeDesk(args.db)
+    local = FacilityNoticeReader(args.subject, tuple(args.role) or ('public',))
     if args.command == 'request':
-        local = FacilityNoticeReader(args.subject, tuple(args.role) or ('public',))
         return app.search(instructions, local)
+    if args.command in ('recheck', 'receipt-recheck'):
+        return app.recheck(instructions, local)
     actions = {'publish': app.site_registry.publish, 'rollback': app.site_registry.rollback}
     if args.command == 'exposure':
         return app.site_registry.exposure(instructions)

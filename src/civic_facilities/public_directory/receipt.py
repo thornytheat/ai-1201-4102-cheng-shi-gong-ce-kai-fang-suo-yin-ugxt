@@ -142,3 +142,25 @@ def site_release_consistency(items, site_edition_id):
         if updated < site_edition_id:
             superseded.append(item[SUBJECT_FIELD])
     return {'unchanged_site_keys': sorted(superseded), 'last_rule_release': site_edition_id}
+
+
+def recheck_receipt(*args, **kwargs):
+    """回执复查的 M7 兼容门面，委托给 :mod:`civic_facilities.receipt_recheck`。
+
+    支持两种调用形态：
+
+    * ``recheck_receipt(desk, body, actor)``（值班台优先，走幂等台账与归属校验）；
+    * ``recheck_receipt(body, actor=None, desk=None)``（提供 desk 时持久化，
+      否则只做纯判定）。
+    """
+    from ..receipt_recheck import perform_recheck, evaluate_continuation
+
+    if args and hasattr(args[0], 'site_registry') and hasattr(args[0], 'rechecks'):
+        desk, body, actor = args[0], args[1], args[2]
+        return perform_recheck(desk, body, actor)
+    body = args[0] if args else kwargs.get('body')
+    actor = args[1] if len(args) > 1 else kwargs.get('actor')
+    desk = args[2] if len(args) > 2 else kwargs.get('desk')
+    if desk is not None:
+        return perform_recheck(desk, body, actor)
+    return evaluate_continuation(body)
